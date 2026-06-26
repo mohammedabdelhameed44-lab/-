@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة صيانة الأجهزة الطبية</title>
+    <meta name="description" content="برنامج إدارة صيانة الأجهزة الطبية - تتبع الزيارات وقطع الغيار والتحصيل">
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+
+<body>
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <span class="logo-icon">🔧</span>
+                <span class="logo-text">صيانة طبية</span>
+            </div>
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <span></span>
+            </button>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" data-page="dashboard">
+                <span class="nav-icon">📊</span>
+                <span class="nav-text">لوحة المتابعة</span>
+            </a>
+            <a href="#" class="nav-item" data-page="doctors">
+                <span class="nav-icon">👨‍⚕️</span>
+                <span class="nav-text">الأطباء</span>
+            </a>
+            <a href="#" class="nav-item" data-page="clinics">
+                <span class="nav-icon">🏥</span>
+                <span class="nav-text">العيادات</span>
+            </a>
+            <a href="#" class="nav-item" data-page="devices">
+                <span class="nav-icon">🩺</span>
+                <span class="nav-text">الأجهزة</span>
+            </a>
+            <a href="#" class="nav-item" data-page="visits">
+                <span class="nav-icon">📅</span>
+                <span class="nav-text">الزيارات</span>
+            </a>
+            <a href="#" class="nav-item" data-page="spareParts">
+                <span class="nav-icon">⚙️</span>
+                <span class="nav-text">قطع الغيار</span>
+            </a>
+            <a href="#" class="nav-item" data-page="transportation">
+                <span class="nav-icon">🚗</span>
+                <span class="nav-text">التنقلات</span>
+            </a>
+            <a href="#" class="nav-item" data-page="reports">
+                <span class="nav-icon">📑</span>
+                <span class="nav-text">التقارير</span>
+            </a>
+            <a href="#" class="nav-item" data-page="calendar">
+                <span class="nav-icon">📆</span>
+                <span class="nav-text">التقويم</span>
+            </a>
+            <a href="#" class="nav-item" data-page="settings">
+                <span class="nav-icon">⚙️</span>
+                <span class="nav-text">الإعدادات</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Sidebar Overlay for Mobile -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="top-header">
+            <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+            <h1 class="page-title" id="pageTitle">لوحة المتابعة</h1>
+            <div class="header-actions">
+                <button class="btn btn-secondary btn-sm" id="driveBtn" title="Google Drive">☁️ ربط Drive</button>
+                <button class="theme-toggle" id="themeToggle" title="تغيير المظهر">🌙</button>
+            </div>
+        </header>
+
+        <div class="content-area" id="contentArea">
+            <!-- Dynamic content will be loaded here -->
+        </div>
+    </main>
+
+    <!-- Modal Container -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal" id="modal">
+            <div class="modal-header">
+                <h2 class="modal-title" id="modalTitle"></h2>
+                <button class="modal-close" id="modalClose">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Modal content -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Scripts -->
+    <script src="js/database.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/doctors.js"></script>
+    <script src="js/clinics.js"></script>
+    <script src="js/devices.js"></script>
+    <script src="js/visits.js"></script>
+    <script src="js/spareParts.js"></script>
+    <script src="js/transportation.js"></script>
+    <script src="js/reports.js"></script>
+    <script src="js/calendar.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/settings.js"></script>
+    <script src="js/googleDrive.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
